@@ -1,0 +1,71 @@
+name: Build eLu JaRViS Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # settings.gradle যেখানেই থাকুক খুঁজে নেয়।
+      # না পেলে রিপোতে আপলোড করা ZIP ফাইল নিজে extract করে।
+      - name: Find or unpack project
+        run: |
+          F=$(find . -name settings.gradle -not -path './.git/*' | head -1)
+          if [ -z "$F" ]; then
+            Z=$(find . -iname '*.zip' -not -path './.git/*' | head -1)
+            if [ -z "$Z" ]; then
+              echo "::error::রিপোতে settings.gradle বা কোনো ZIP ফাইল নেই। প্রজেক্ট ZIP আপলোড করুন।"
+              exit 1
+            fi
+            echo "Unzipping $Z"
+            mkdir -p "$RUNNER_TEMP/proj"
+            unzip -q "$Z" -d "$RUNNER_TEMP/proj"
+            F=$(find "$RUNNER_TEMP/proj" -name settings.gradle | head -1)
+          fi
+          if [ -z "$F" ]; then
+            echo "::error::settings.gradle পাওয়া যায়নি।"
+            exit 1
+          fi
+          echo "Found: $F"
+          echo "PROJECT_DIR=$(cd "$(dirname "$F")" && pwd)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Python 3.13
+        id: py
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+
+      - name: Build debug APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          CHAQUOPY_BUILD_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eLu-JaRViS-debug-APK
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
