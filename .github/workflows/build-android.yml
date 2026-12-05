@@ -15,24 +15,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # settings.gradle যেখানেই থাকুক খুঁজে নেয়।
-      # না পেলে রিপোতে আপলোড করা ZIP ফাইল নিজে extract করে।
-      - name: Find or unpack project
+      - name: Show repo files
         run: |
-          F=$(find . -name settings.gradle -not -path './.git/*' | head -1)
+          echo "=== Repo files ==="
+          find . -not -path './.git/*' -maxdepth 3 | head -80
+
+      # ধাপ ১: রিপোতে ZIP থাকলে আগে সেটা unzip করে।
+      # ধাপ ২: ZIP না থাকলে সরাসরি settings.gradle খোঁজে।
+      - name: Unzip project
+        run: |
+          F=""
+          while IFS= read -r Z; do
+            echo "Unzipping: $Z"
+            D="$RUNNER_TEMP/proj"
+            mkdir -p "$D"
+            unzip -q -o "$Z" -d "$D" || true
+            F=$(find "$D" -name settings.gradle | head -1)
+            [ -n "$F" ] && break
+          done < <(find . -iname '*.zip' -not -path './.git/*')
           if [ -z "$F" ]; then
-            Z=$(find . -iname '*.zip' -not -path './.git/*' | head -1)
-            if [ -z "$Z" ]; then
-              echo "::error::রিপোতে settings.gradle বা কোনো ZIP ফাইল নেই। প্রজেক্ট ZIP আপলোড করুন।"
-              exit 1
-            fi
-            echo "Unzipping $Z"
-            mkdir -p "$RUNNER_TEMP/proj"
-            unzip -q "$Z" -d "$RUNNER_TEMP/proj"
-            F=$(find "$RUNNER_TEMP/proj" -name settings.gradle | head -1)
+            F=$(find . -name settings.gradle -not -path './.git/*' | head -1)
           fi
           if [ -z "$F" ]; then
-            echo "::error::settings.gradle পাওয়া যায়নি।"
+            echo "::error::রিপোতে কোনো ZIP বা settings.gradle পাওয়া যায়নি। Code ট্যাবে ZIP আপলোড হয়েছে কি না দেখুন।"
             exit 1
           fi
           echo "Found: $F"
