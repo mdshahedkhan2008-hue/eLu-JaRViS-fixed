@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>চোখের কাজ কেবল রূপ দেখানো নয়, সেখানে তো নিখাদ মায়ার রাজ্য আঁকা থাকে;</title>
+
+<!-- Luxury Typography from Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<!-- FontAwesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Canvas Confetti for Special Effects -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    :root {
+        --bg-gradient: linear-gradient(-45deg, #fbc2eb, #a6c1ee, #ffc3a0, #ffafbd);
+        --text-color: #333;
+        --heading-color: #ff1d68;
+        --box-bg: rgba(255, 255, 255, 0.45);
+        --box-border: rgba(255, 255, 255, 0.7);
+        --shadow-color: rgba(255, 20, 147, 0.2);
+    }
+
+    [data-theme="dark"] {
+        --bg-gradient: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+        --text-color: #e0e0e0;
+        --heading-color: #ff4785;
+        --box-bg: rgba(20, 20, 35, 0.65);
+        --box-border: rgba(255, 255, 255, 0.15);
+        --shadow-color: rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        transition: background 0.5s ease, color 0.3s ease;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        font-family: 'Hind Siliguri', sans-serif;
+        overflow-x: hidden;
+        text-align: center;
+        min-height: 100vh;
+        padding-bottom: 60px;
+        position: relative;
+        color: var(--text-color);
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Controls */
+    .floating-controls {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 12px;
+        z-index: 10000;
+        align-items: center;
+    }
+
+    .control-btn {
+        background: var(--box-bg);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--box-border);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+        color: var(--heading-color);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+    }
+
+    .control-btn:hover {
+        transform: scale(1.15);
+    }
+
+    /* Equalizer Animation Bars */
+    .equalizer {
+        display: none;
+        gap: 3px;
+        height: 15px;
+        align-items: flex-end;
+        margin-left: 5px;
+    }
+    .equalizer span {
+        width: 3px;
+        background: var(--heading-color);
+        animation: eqPulse 0.6s infinite alternate;
+        border-radius: 2px;
+    }
+    .equalizer span:nth-child(2) { animation-delay: 0.2s; }
+    .equalizer span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqPulse {
+        from { height: 4px; }
+        to { height: 15px; }
+    }
+
+    /* Floating Emojis */
+    .emoji-float {
+        position: fixed;
+        bottom: -50px;
+        font-size: 28px;
+        animation: floatUp linear infinite;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0.85;
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+        10% { opacity: 1; transform: translateY(-10vh) rotate(10deg) scale(1); }
+        90% { opacity: 1; }
+        100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Click Effect Hearts */
+    .click-heart {
+        position: fixed;
+        font-size: 24px;
+        color: #ff1d68;
+        pointer-events: none;
+        animation: heartBurst 1s ease-out forwards;
+        z-index: 10001;
+    }
+
+    @keyframes heartBurst {
+        0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+        100% { transform: translate(var(--dx), var(--dy)) scale(1.4); opacity: 0; }
+    }
+
+    /* Main heading */
+    h1 {
+        font-family: 'Noto Serif Bengali', serif;
+        color: var(--heading-color);
+        font-size: 36px;
+        margin: 60px auto 20px;
+        width: 90%;
+        max-width: 900px;
+        line-height: 1.6;
+        text-shadow: 0 4px 20px rgba(255, 29, 104, 0.25);
+        animation: fadeInDown 1.5s ease-out;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll down arrow */
+    .arrow {
+        font-size: 35px;
+        animation: bounce 2s infinite ease-in-out;
+        color: var(--heading-color);
+        margin-bottom: 20px;
+        filter: drop-shadow(0 2px 5px rgba(255,0,102,0.3));
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    /* Ultra-Premium Glassmorphism Card Frame */
+    .box {
+        margin: 30px auto;
+        width: 90%;
+        max-width: 800px;
+        background: var(--box-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px 0 var(--shadow-color), 
+                    inset 0 0 0 1px var(--box-border);
+        border: 1px solid var(--box-border);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .box:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 25px 60px 0 var(--shadow-color), 
+                    inset 0 0 0 1px var(--box-border);
+    }
+
+    /* Glass Shine Effect */
+    .box::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -150%;
+        width: 50%; height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-25deg);
+        animation: glassShine 6s infinite;
+        pointer-events: none;
+    }
+
+    @keyframes glassShine {
+        0% { left: -150%; }
+        20% { left: 200%; }
+        100% { left: 200%; }
+    }
+
+    p {
+        font-size: 20px;
+        color: var(--text-color);
+        line-height: 1.9;
+        font-weight: 500;
+    }
+
+    /* Timer / Counter Styles */
+    .counter-grid {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .time-box {
+        background: rgba(255, 255, 255, 0.3);
+        padding: 10px 15px;
+        border-radius: 15px;
+        min-width: 70px;
+        border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .time-box span {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--heading-color);
+    }
+
+    .time-box small {
+        font-size: 12px;
+        color: var(--text-color);
+        opacity: 0.8;
+    }
+
+    /* Interactive Inputs & Elements */
+    .input-note-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .input-note-group input, .input-note-group textarea {
+        padding: 12px 18px;
+        border-radius: 20px;
+        border: 1px solid var(--box-border);
+        background: rgba(255, 255, 255, 0.5);
+        outline: none;
+        font-size: 16px;
+        width: 70%;
+        color: var(--text-color);
+        font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* Love Meter Range Slider */
+    .love-meter-container {
+        margin-top: 20px;
+    }
+    .love-slider {
+        width: 80%;
+        accent-color: #ff1d68;
+        cursor: pointer;
+        margin: 10px 0;
+    }
+
+    /* Buttons & Modals */
+    .secret-btn, .action-btn {
+        background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        border: none;
+        padding: 12px 25px;
+        color: white;
+        font-size: 18px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 5px 15px rgba(255,117,140,0.4);
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    .secret-btn:hover, .action-btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* Saved Wishes Container Style */
+    .saved-list-container {
+        margin-top: 20px;
+        max-height: 200px;
+        overflow-y: auto;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-right: 5px;
+    }
+
+    .saved-item {
+        background: rgba(255, 255, 255, 0.35);
+        padding: 10px 15px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 20000;
+        left: 0; top: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(5px);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: 20px;
+        width: 85%;
+        max-width: 450px;
+        border: 1px solid var(--box-border);
+        text-align: center;
+        position: relative;
+        animation: scaleUp 0.3s ease;
+    }
+
+    @keyframes scaleUp {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 10px; right: 15px;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--heading-color);
+    }
+
+    /* Signature Badge Style */
+    .signature-badge {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        color: white;
+        border-radius: 50px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4);
+        font-size: 22px;
+        animation: pulseGlow 3s infinite;
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4); }
+        50% { box-shadow: 0 8px 30px rgba(255, 117, 140, 0.7); }
+    }
+
+    /* Modern Footer */
+    .footer {
+        margin: 60px auto 20px;
+        font-size: 20px;
+        color: var(--heading-color);
+        font-weight: 700;
+        width: 90%;
+        max-width: 800px;
+        text-shadow: 0 2px 10px rgba(255,0,102,0.2);
+    }
+
+/* =========================================================
+   ULTRA-PREMIUM ENHANCEMENT LAYER
+   Existing content/text is intentionally preserved.
+   ========================================================= */
+:root{
+    --accent:#ff1d68;
+    --accent-2:#8b5cf6;
+    --surface:rgba(255,255,255,.48);
+    --surface-strong:rgba(255,255,255,.72);
+    --border-premium:rgba(255,255,255,.62);
+    --glass-blur:22px;
+    --page-scale:1;
+}
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
+body{
+    isolation:isolate;
+    transform:scale(var(--page-scale));
+    transform-origin:top center;
+    min-width:0;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-2;
+    background:
+      radial-gradient(circle at 10% 15%, rgba(255,255,255,.32), transparent 28%),
+      radial-gradient(circle at 90% 20%, rgba(255,105,180,.16), transparent 30%),
+      radial-gradient(circle at 50% 100%, rgba(139,92,246,.12), transparent 35%);
+}
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    opacity:.10;
+    background-image:
+      linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image:linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+[data-theme="dark"]{
+    --surface:rgba(18,18,35,.60);
+    --surface-strong:rgba(25,25,45,.82);
+    --border-premium:rgba(255,255,255,.14);
+}
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.001ms !important;
+}
+[data-reduced-motion="true"] .emoji-float,
+[data-reduced-motion="true"] .click-heart,
+[data-reduced-motion="true"] .equalizer{
+    display:none !important;
+}
+::selection{
+    background:rgba(255,29,104,.25);
+    color:inherit;
+}
+:focus-visible{
+    outline:3px solid rgba(255,29,104,.55);
+    outline-offset:3px;
+}
+.floating-controls{
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    max-width:min(94vw,560px);
+}
+.control-cluster{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    padding:5px;
+    border-radius:30px;
+    background:var(--box-bg);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--box-border);
+    box-shadow:0 10px 35px rgba(0,0,0,.13);
+}
+.control-btn{
+    border:1px solid transparent;
+}
+.control-btn.small{
+    width:38px;
+    height:38px;
+    font-size:15px;
+}
+.premium-settings{
+    position:fixed;
+    top:82px;
+    right:20px;
+    width:min(360px,calc(100vw - 40px));
+    max-height:min(78vh,620px);
+    overflow:auto;
+    z-index:19999;
+    display:none;
+    padding:20px;
+    border-radius:24px;
+    background:var(--surface-strong);
+    color:var(--text-color);
+    border:1px solid var(--border-premium);
+    backdrop-filter:blur(26px) saturate(145%);
+    -webkit-backdrop-filter:blur(26px) saturate(145%);
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+    text-align:left;
+}
+.premium-settings.open{
+    display:block;
+    animation:settingsIn .25s ease-out;
+}
+@keyframes settingsIn{
+    from{opacity:0;transform:translateY(-10px) scale(.98)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+.settings-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+}
+.settings-head strong{
+    color:var(--heading-color);
+    font-size:19px;
+}
+.settings-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:12px;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid rgba(127,127,127,.15);
+}
+.settings-row:last-child{border-bottom:0}
+.settings-row label{
+    font-weight:600;
+    font-size:15px;
+}
+.settings-row small{
+    display:block;
+    opacity:.7;
+    font-weight:400;
+    margin-top:2px;
+}
+.premium-switch{
+    appearance:none;
+    width:48px;
+    height:27px;
+    border-radius:99px;
+    background:rgba(127,127,127,.35);
+    position:relative;
+    cursor:pointer;
+    transition:.25s;
+}
+.premium-switch::after{
+    content:"";
+    width:21px;height:21px;
+    position:absolute;
+    top:3px;left:3px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 2px 7px rgba(0,0,0,.2);
+    transition:.25s;
+}
+.premium-switch:checked{
+    background:linear-gradient(135deg,#ff758c,#8b5cf6);
+}
+.premium-switch:checked::after{left:24px}
+.settings-range{
+    width:120px;
+    accent-color:#ff1d68;
+}
+.premium-action{
+    width:100%;
+    border:0;
+    padding:11px 14px;
+    margin-top:10px;
+    border-radius:14px;
+    cursor:pointer;
+    font:600 15px 'Hind Siliguri',sans-serif;
+    color:#fff;
+    background:linear-gradient(135deg,#ff758c,#8b5cf6);
+    box-shadow:0 8px 20px rgba(139,92,246,.22);
+}
+.progress-orb{
+    position:fixed;
+    left:18px;
+    bottom:18px;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    z-index:9998;
+    display:grid;
+    place-items:center;
+    background:conic-gradient(#ff1d68 var(--scroll-progress,0%), rgba(255,255,255,.25) 0);
+    box-shadow:0 8px 28px rgba(0,0,0,.18);
+    cursor:pointer;
+}
+.progress-orb::after{
+    content:"";
+    width:36px;height:36px;
+    border-radius:50%;
+    background:var(--surface-strong);
+    backdrop-filter:blur(8px);
+    position:absolute;
+}
+.progress-orb i{z-index:1;color:var(--heading-color)}
+.toast-stack{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:30000;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:min(360px,calc(100vw - 40px));
+}
+.premium-toast{
+    padding:13px 16px;
+    border-radius:16px;
+    background:var(--surface-strong);
+    color:var(--text-color);
+    border:1px solid var(--border-premium);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 12px 35px rgba(0,0,0,.2);
+    text-align:left;
+    animation:toastIn .3s ease-out;
+}
+@keyframes toastIn{
+    from{opacity:0;transform:translateX(20px)}
+    to{opacity:1;transform:translateX(0)}
+}
+.saved-item{
+    position:relative;
+    transition:transform .2s ease, background .2s ease;
+}
+.saved-item:hover{transform:translateX(4px)}
+.saved-delete{
+    border:0;
+    background:transparent;
+    color:var(--heading-color);
+    cursor:pointer;
+    font-size:15px;
+    padding:5px;
+}
+#nameInput,#customWishInput{
+    transition:box-shadow .2s ease, transform .2s ease;
+}
+#nameInput:focus,#customWishInput:focus{
+    box-shadow:0 0 0 4px rgba(255,29,104,.12), 0 10px 25px rgba(0,0,0,.08);
+    transform:translateY(-1px);
+}
+.box{
+    border-color:var(--border-premium);
+    background:
+      linear-gradient(135deg,rgba(255,255,255,.10),transparent 40%),
+      var(--box-bg);
+}
+.box::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.08),transparent 65%);
+    opacity:.55;
+}
+@media (max-width:700px){
+    .floating-controls{top:10px;right:10px}
+    .premium-settings{top:68px;right:10px;width:calc(100vw - 20px)}
+    h1{font-size:27px;margin-top:82px}
+    .box{width:94%;padding:25px 18px}
+    p{font-size:18px}
+    .input-note-group input,.input-note-group textarea{width:100%}
+    .progress-orb{left:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+}
+
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Ultra-Premium Settings Drawer -->
+<aside class="premium-settings" id="premiumSettings" aria-label="প্রিমিয়াম সেটিংস">
+    <div class="settings-head">
+        <strong><i class="fa-solid fa-wand-magic-sparkles"></i> Ultra-Premium Settings</strong>
+        <button class="control-btn small" id="closeSettings" title="বন্ধ করুন" aria-label="সেটিংস বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="settings-row">
+        <label>অ্যানিমেশন
+            <small>ফ্লোটিং ইফেক্ট ও মাইক্রো-অ্যানিমেশন</small>
+        </label>
+        <input class="premium-switch" id="motionSwitch" type="checkbox" checked>
+    </div>
+
+    <div class="settings-row">
+        <label>ব্যাকগ্রাউন্ড মিউজিক
+            <small>বর্তমান মিউজিক কন্ট্রোলের সাথে সমন্বিত</small>
+        </label>
+        <input class="premium-switch" id="musicSwitch" type="checkbox">
+    </div>
+
+    <div class="settings-row">
+        <label>মিউজিক ভলিউম
+            <small>১০% থেকে ১০০%</small>
+        </label>
+        <input class="settings-range" id="volumeRange" type="range" min="0" max="1" step=".05" value=".5">
+    </div>
+
+    <div class="settings-row">
+        <label>অটো-সেভ উইশ
+            <small>উইশ Local Storage-এ সংরক্ষিত থাকবে</small>
+        </label>
+        <input class="premium-switch" id="autosaveSwitch" type="checkbox" checked>
+    </div>
+
+    <button class="premium-action" id="clearWishesBtn"><i class="fa-solid fa-trash-can"></i> সব সংরক্ষিত উইশ মুছুন</button>
+    <button class="premium-action" id="fullscreenBtn"><i class="fa-solid fa-expand"></i> ফুলস্ক্রিন</button>
+    <button class="premium-action" id="resetSettingsBtn"><i class="fa-solid fa-rotate-left"></i> সেটিংস রিসেট</button>
+</aside>
+
+<div class="progress-orb" id="progressOrb" title="শুরুতে যান" aria-label="শুরুতে যান">
+    <i class="fa-solid fa-chevron-up"></i>
+</div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+
+<!-- Top Floating Controls -->
+<div class="floating-controls">
+    <div style="display: flex; align-items: center; background: var(--box-bg); backdrop-filter: blur(12px); border: 1px solid var(--box-border); padding: 5px 12px; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+        <button class="control-btn" id="musicToggle" title="ব্যাকগ্রাউন্ড মিউজিক ஆன்/অফ" style="border:none; box-shadow:none; width:38px; height:38px; background:transparent;"><i class="fa-solid fa-music"></i></button>
+        <div class="equalizer" id="eqBars">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <button class="control-btn" id="themeToggle" title="থিম পরিবর্তন"><i class="fa-solid fa-moon"></i></button>
+<!-- Ultra-Premium Utility Controls -->
+<div class="control-cluster" aria-label="প্রিমিয়াম কন্ট্রোলস">
+    <button class="control-btn small" id="settingsToggle" title="প্রিমিয়াম সেটিংস" aria-label="প্রিমিয়াম সেটিংস" aria-expanded="false">
+        <i class="fa-solid fa-sliders"></i>
+    </button>
+    <button class="control-btn small" id="shareBtn" title="শেয়ার করুন" aria-label="শেয়ার করুন">
+        <i class="fa-solid fa-share-nodes"></i>
+    </button>
+    <button class="control-btn small" id="topBtn" title="উপরে যান" aria-label="উপরে যান">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+</div>
+
+</div>
+
+<!-- Working Background Audio Stream -->
+<audio id="bgAudio" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=romantic-guitars-112134.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Dynamic Multi-colored Floating Emojis -->
+<div class="emoji-float" style="left: 10%; animation-duration: 8s; animation-delay: 0s;">💖</div>
+<div class="emoji-float" style="left: 25%; animation-duration: 12s; animation-delay: 2s;">🌸</div>
+<div class="emoji-float" style="left: 40%; animation-duration: 9s; animation-delay: 4s;">✨</div>
+<div class="emoji-float" style="left: 55%; animation-duration: 11s; animation-delay: 1s;">🦋</div>
+<div class="emoji-float" style="left: 70%; animation-duration: 10s; animation-delay: 5s;">💙</div>
+<div class="emoji-float" style="left: 85%; animation-duration: 13s; animation-delay: 3s;">💛</div>
+<div class="emoji-float" style="left: 15%; animation-duration: 9.5s; animation-delay: 6s;">🌹</div>
+<div class="emoji-float" style="left: 50%; animation-duration: 14s; animation-delay: 7s;">💜</div>
+<div class="emoji-float" style="left: 80%; animation-duration: 8.5s; animation-delay: 8s;">🫶</div>
+<div class="emoji-float" style="left: 35%; animation-duration: 10.5s; animation-delay: 9s;">🥰</div>
+
+<h1>চোখের কাজ কেবল রূপ দেখানো নয়, সেখানে তো নিখাদ মায়ার রাজ্য আঁকা থাকে;<br>আর সেই মায়াবী চোখের এক চিলতে চাহনিতে, পুরোটা হৃদয় নিঃশব্দে হারানো যায়।</h1>
+<div class="arrow"><i class="fa-solid fa-chevron-down"></i></div>
+
+<!-- Section 1: Love Timer Counter Widget -->
+<div class="box">
+    <p style="margin-bottom: 10px; font-weight: 700; color: var(--heading-color);">আমাদের মায়াবী বন্ধুত্বের সুন্দর সময়গুলো ❤️</p>
+    <div class="counter-grid">
+        <div class="time-box"><span id="days">0</span><small>দিন</small></div>
+        <div class="time-box"><span id="hours">0</span><small>ঘণ্টা</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>মিনিট</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>সেকেন্ড</small></div>
+    </div>
+</div>
+
+<!-- Section 2 -->
+<div class="box">
+    <p>
+        সব গোলকধাঁধায় তো পথিক দিশা হারায় না, কিন্তু তোমার ওই মায়াবী হাসির গহীনে প্রতিদিন আমি নিঃশর্তে পথ ভুলি! '𑣲𝐉ꫝƝƝꫝ✞ᯓᥫ᭡'—এই যান্ত্রিক জীবনে তোমার মতো একজন বন্ধুর সান্নিধ্য পাওয়া আমার পরম প্রাপ্তি। 🌸✨
+        <br><br>
+        হয়তো কোনো এক কাকতালীয় ক্ষণেই আমাদের পথচলার সূচনা, কিন্তু আজ তা আমার জীবন-ক্যানভাসের সবচেয়ে সুন্দর উপাখ্যান। তোমার নাম যেমন '𑣲𝐉ꫝƝƝꫝ✞ᯓᥫ᭡', ঠিক তেমনি তোমার স্নিগ্ধ কথা আর আমাদের নিখাদ বন্ধুত্বের প্রতিটি স্তরে জড়িয়ে আছে এক অনির্বচনীয় মায়াজাল।
+    </p>
+</div>
+
+<!-- Section 3 -->
+<div class="box">
+    <p>
+        সব গোলকধাঁধা মানুষকে পথভোলা করতে পারে না, তবে তোমার হাসির অলৌকিক টানে রোজ আমি একটু একটু করে পথ হারিয়ে ফেলি। সত্যি বলতে, জীবনের এই দীর্ঘ সফরে তোমার নামজুড়ানো এই সুন্দর বন্ধুত্বটাই আমার সেরা উপহার, '𑣲𝐉ꫝƝƝꫝ✞ᯓᥫ᭡'!🥰❤️
+        <br><br>
+        এক নিছক আকস্মিকতায় আমাদের গল্পের শুরু হলেও, আজ তা আমার জীবনের সবচেয়ে রঙিন অধ্যায়। তোমার নামটির মতোই তোমার প্রতিটি শব্দে এবং এই বন্ধুত্বের সুতোয় যেন পরম এক মিষ্টি মায়া বুনে রাখা আছে। সম্পর্কের সূচনাটা হয়তো আকস্মিক, কিন্তু পরিণতিতে তা আমার জীবনের সবচেয়ে সুরভিত অধ্যায়। নামের মতোই তোমার রূপ, কথা আর বন্ধুত্বের বন্ধনে লুকিয়ে আছে এক অদ্ভুত জাদুকরী মায়া।🫠🫶
+    </p>
+</div>
+
+<!-- Section 4: Compatibility Matcher -->
+<div class="box">
+    <p style="font-weight: 700; color: var(--heading-color); margin-bottom: 10px;">✨ বন্ধুত্বের স্পেশাল ম্যাচিং ক্যালকুলেটর ✨</p>
+    <p style="font-size: 16px;">আপনার নাম এবং প্রিয় মানুষটির নাম লিখে বন্ডনেস চেক করুন:</p>
+    <div class="input-note-group">
+        <input type="text" id="nameInput" placeholder="এখানে নাম লিখুন..." />
+        <button class="action-btn" id="checkBtn">চেক করুন</button>
+    </div>
+    <p id="matchResult" style="margin-top: 15px; font-weight: bold; color: var(--heading-color);"></p>
+</div>
+
+<!-- Section 5: Live Love Wish Note Sender & Saved History -->
+<div class="box">
+    <p style="font-weight: 700; color: var(--heading-color); margin-bottom: 10px;">💌 ভালোবাসার স্পেশাল নোট বা উইশ পাঠান 💌</p>
+    <p style="font-size: 16px;">আপনার মনের কথা লিখে উইশ জমা রাখুন (যা পরবর্তীতেও দেখতে পাবেন):</p>
+    <div class="input-note-group" style="flex-direction: column; align-items: center;">
+        <textarea id="customWishInput" rows="3" placeholder="আপনার মনের সুন্দর কথাটি এখানে লিখুন..."></textarea>
+        <button class="action-btn" id="sendWishBtn">উইশ জমা দিন ✨</button>
+    </div>
+    
+    <!-- Saved Wishes Section Display -->
+    <div style="margin-top: 25px; text-align: left;">
+        <p style="font-weight: 700; color: var(--heading-color); font-size: 18px; margin-bottom: 8px;">📂 সংরক্ষিত উইশ লিস্টসমূহ:</p>
+        <div class="saved-list-container" id="savedWishList">
+            <!-- Saved items will load here dynamically -->
+        </div>
+    </div>
+</div>
+
+<!-- Section 6: Interactive Love Meter Slider -->
+<div class="box">
+    <p style="font-weight: 700; color: var(--heading-color); margin-bottom: 10px;">💖 আল্ট্রা লাভ মিটার স্লাইডার 💖</p>
+    <p style="font-size: 16px;">স্লাইডারটি টেনে ভালোবাসার গভীরতা বাড়িয়ে দেখুন:</p>
+    <div class="love-meter-container">
+        <input type="range" min="0" max="100" value="50" class="love-slider" id="loveSlider">
+        <p id="loveMeterText" style="font-weight: bold; color: var(--heading-color); margin-top: 10px;">ভালোবাসার মাত্রা: ৫০% (মায়াবী সূচনা...)</p>
+    </div>
+</div>
+
+<!-- Section 7: Magic Fortune Teller Feature -->
+<div class="box">
+    <p style="font-weight: 700; color: var(--heading-color); margin-bottom: 10px;">🔮 আজকের মায়াবী ভাগ্য বাণী 🔮</p>
+    <p id="fortuneDisplay" style="font-style: italic; font-size: 18px; margin: 15px 0;">"আজকের দিনটি আপনার কোনো প্রিয় মানুষের মিষ্টি হাসিতে রাঙা থাকবে।"</p>
+    <button class="action-btn" id="fortuneBtn">ভাগ্য জানুন 🌟</button>
+</div>
+
+<!-- Section 8: Premium Daily Love Quote Generator -->
+<div class="box">
+    <p style="font-weight: 700; color: var(--heading-color); margin-bottom: 10px;">💫 র্যান্ডম মায়াবী উক্তি জেনারেটর 💫</p>
+    <p id="quoteDisplay" style="font-style: italic; font-size: 18px; margin: 15px 0;">"তোমার স্নিগ্ধ চাহনি আমার সমস্ত দিনকে সুন্দর করে তোলে।"</p>
+    <button class="action-btn" id="newQuoteBtn">নতুন উক্তি দেখুন ✨</button>
+</div>
+
+<!-- Section 9: Secret Surprise Note Feature -->
+<div class="box">
+    <p>আপনার জন্য একটি গোপন ভালোবাসার চিঠি লুকিয়ে আছে নিচে! দেখতে চান?</p>
+    <button class="secret-btn" id="openSecretBtn">সিক্রেট নোট খুলুন 💌</button>
+</div>
+
+<!-- Section Signature 1 -->
+<div class="box">
+    <div class="signature-badge">mD eLeN TaLuKDaR</div>
+</div>
+
+<!-- Section Signature 2 -->
+<div class="box">
+    <div class="signature-badge">mD eLeN TaLuKDaR</div>
+</div>
+
+<!-- Section 10 -->
+<div class="box">
+    <p>
+        তোমাকে কখনো মুখে ফুটে না বললেও, আমার মন অজান্তেই যেন প্রতিদিন একটি কথাই অনুধাবন করে:  
+        <br><br>
+        <b style="color:var(--heading-color); font-size:23px; display:inline-block; line-height:1.6;">
+            “তোমার এই সখিসঙ্গ ছাড়া আমার জীবনটাই যেন অপূর্ণ...”
+        </b>
+        <br><br>
+        তুমি আমার ক্লান্তি শেষের প্রশান্তি, তপ্ত রোদে এক পশলা স্বস্তির বৃষ্টি, আর আমার সমস্ত আনন্দের সবচেয়ে সুন্দর ব্যাকরণ। ভবিষ্যতের দিনগুলো কোথায় নিয়ে যাবে জানি না, তবে আজকের এই ক্ষণে দাঁড়িয়ে একটি সত্য সুনিশ্চিত—আমাদের এই অমলিন বন্ধুত্বকে আমি বড্ড গভীরে আগলে ফেলেছি।🫠🫶
+    </p>
+</div>
+
+<!-- Section Signature 3 -->
+<div class="box">
+    <div class="signature-badge">mD eLeN TaLuKDaR</div>
+</div>
+
+<div class="footer">
+    — আর এই বন্ধুত্বের প্রাপ্তি শুধু তোমার জন্যই তোলা থাকবে... যতদিন না আমার হৃদয়ের স্পন্দন থামে।🥰❤️
+</div>
+
+<!-- Secret Modal Popup -->
+<div class="modal" id="secretModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h3 style="color: var(--heading-color); margin-bottom: 15px;">একটি গোপন কথা ✨</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+            "তুমি আমার জীবনের এমন এক অধ্যায়, যাকে আমি কোনোদিন হারাতে চাই না। তোমার এই হাসি মুখটাই আমার সারা দিনের সব ক্লান্তি দূর করে দেওয়ার জন্য যথেষ্ট! 💖"
+        </p>
+    </div>
+</div>
+
+<!-- JavaScript for All Advanced Features -->
+<script>
+    // 1. Theme Toggle Functionality
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const bodyElement = document.body;
+    
+    themeToggleBtn.addEventListener('click', () => {
+        let currentTheme = bodyElement.getAttribute('data-theme');
+        if(currentTheme === 'light') {
+            bodyElement.setAttribute('data-theme', 'dark');
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        } else {
+            bodyElement.setAttribute('data-theme', 'light');
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        }
+    });
+
+    // 2. Ambient Music Toggle & Equalizer Animation
+    const musicToggleBtn = document.getElementById('musicToggle');
+    const bgAudio = document.getElementById('bgAudio');
+    const eqBars = document.getElementById('eqBars');
+    let isPlaying = false;
+
+    musicToggleBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+            bgAudio.play().then(() => {
+                isPlaying = true;
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                eqBars.style.display = 'flex';
+            }).catch(error => {
+                alert("ব্রাউজার পলিসির কারণে মিউজিক প্লে করতে স্ক্রিনে একবার ক্লিক করুন।");
+            });
+        } else {
+            bgAudio.pause();
+            isPlaying = false;
+            musicToggleBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+            eqBars.style.display = 'none';
+        }
+    });
+
+    // 3. Click Heart Burst Effect
+    document.addEventListener('click', function(e) {
+        if(e.target.closest('button') || e.target.closest('input') || e.target.closest('textarea')) return; 
+        const heart = document.createElement('div');
+        heart.className = 'click-heart';
+        heart.innerHTML = '💖';
+        
+        const x = e.clientX;
+        const y = e.clientY;
+        
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+        
+        const dx = (Math.random() - 0.5) * 120 + 'px';
+        const dy = (Math.random() - 1) * 120 - 40 + 'px';
+        
+        heart.style.setProperty('--dx', dx);
+        heart.style.setProperty('--dy', dy);
+        
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+    });
+
+    // 4. Live Love/Friendship Timer Counter
+    const startDate = new Date("2024-01-01T00:00:00"); 
+    function updateTimer() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        if(document.getElementById('days')) {
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 5. Compatibility Matcher / Calculator
+    const checkBtn = document.getElementById('checkBtn');
+    if(checkBtn) {
+        checkBtn.addEventListener('click', () => {
+            const name = document.getElementById('nameInput').value.trim();
+            const resultBox = document.getElementById('matchResult');
+            if(name === "") {
+                resultBox.innerText = "দয়া করে আগে নাম লিখুন! 😊";
+                return;
+            }
+            const score = Math.floor(Math.random() * (100 - 92 + 1)) + 92; 
+            resultBox.innerText = `✨ ${name} এবং এলেন তালুকদার-এর বন্ধুত্বের বন্ডনেস: ${score}% (নিখাদ মায়ার বন্ধন! ❤️)`;
+            confetti({
+                particleCount: 70,
+                spread: 60,
+                origin: { y: 0.7 }
+            });
+        });
+    }
+
+    // 6. Custom Wish Note Sender & Persistent Local Storage Feature
+    const sendWishBtn = document.getElementById('sendWishBtn');
+    const savedWishListContainer = document.getElementById('savedWishList');
+
+    function loadSavedWishes() {
+        const storedWishes = JSON.parse(localStorage.getItem('mySavedLoveWishes')) || [];
+        savedWishListContainer.innerHTML = "";
+
+        if(storedWishes.length === 0) {
+            savedWishListContainer.innerHTML = `<p style="font-size:15px; opacity:0.7; font-style:italic;">এখনো কোনো উইশ সংরক্ষিত নেই।</p>`;
+            return;
+        }
+
+        storedWishes.forEach((wish, index) => {
+            const item = document.createElement('div');
+            item.className = 'saved-item';
+
+            const text = document.createElement('span');
+            text.textContent = `💬 ${wish}`;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'saved-delete';
+            deleteBtn.type = 'button';
+            deleteBtn.title = 'এই উইশটি মুছুন';
+            deleteBtn.setAttribute('aria-label', 'এই উইশটি মুছুন');
+            deleteBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+            deleteBtn.addEventListener('click', () => {
+                const wishes = JSON.parse(localStorage.getItem('mySavedLoveWishes')) || [];
+                wishes.splice(index, 1);
+                localStorage.setItem('mySavedLoveWishes', JSON.stringify(wishes));
+                loadSavedWishes();
+                showToast('উইশটি মুছে ফেলা হয়েছে।');
+            });
+
+            item.appendChild(text);
+            item.appendChild(deleteBtn);
+            savedWishListContainer.appendChild(item);
+        });
+    }
+
+    if(sendWishBtn) {
+        sendWishBtn.addEventListener('click', () => {
+            const wishText = document.getElementById('customWishInput').value.trim();
+            if(wishText === "") {
+                showToast("দয়া করে আপনার মনের কথাটি লিখুন! 🌸");
+                return;
+            }
+
+            if(!premiumState.autosave) {
+                showToast("অটো-সেভ বন্ধ আছে। সেটিংস থেকে অটো-সেভ চালু করুন।");
+                return;
+            }
+
+            let storedWishes = JSON.parse(localStorage.getItem('mySavedLoveWishes')) || [];
+            storedWishes.unshift(wishText);
+            localStorage.setItem('mySavedLoveWishes', JSON.stringify(storedWishes));
+
+            document.getElementById('customWishInput').value = "";
+            loadSavedWishes();
+
+            confetti({
+                particleCount: 90,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+            showToast("আপনার উইশ সফলভাবে সংরক্ষিত হয়েছে। 💖");
+        });
+    }
+
+    // Load saved wishes on initial page load
+    loadSavedWishes();
+
+    // 7. Interactive Love Meter Slider Logic
+    const loveSlider = document.getElementById('loveSlider');
+    const loveMeterText = document.getElementById('loveMeterText');
+    if(loveSlider) {
+        loveSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            let msg = "মায়াবী সূচনা...";
+            if(val > 40) msg = "এক বুক মিষ্টি অনুভূতি! 🥰";
+            if(val > 75) msg = "অমর ও নিখাদ বন্ধুত্বের রাজ্য! 💖✨";
+            if(val == 100) {
+                msg = "সম্পূর্ণ হৃদয় জুড়ে শুধু তুমি আর মায়া! ♾️❤️";
+                confetti({ particleCount: 30, spread: 40, origin: { y: 0.8 } });
+            }
+            loveMeterText.innerText = `ভালোবাসার মাত্রা: ${val}% (${msg})`;
+        });
+    }
+
+    // 8. Magic Fortune Teller Feature
+    const fortunes = [
+        "“খুব শীঘ্রই আপনার জীবনে দারুণ কোনো চমক ও সুখবর আসতে চলেছে।”",
+        "“আপনার আজকের প্রতিটি কাজ প্রিয় মানুষদের মনে বিশেষ আনন্দের সৃষ্টি করবে।”",
+        "“অজানা কোনো খুশিতে আজ মনটা দারুণ প্রফুল্ল থাকবে।”",
+        "“কাউকে দেওয়া আপনার ছোট একটি সুন্দর কথাও আজ তার দিন বদলে দিতে পারে।”"
+    ];
+    const fortuneBtn = document.getElementById('fortuneBtn');
+    const fortuneDisplay = document.getElementById('fortuneDisplay');
+    if(fortuneBtn) {
+        fortuneBtn.addEventListener('click', () => {
+            const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            fortuneDisplay.innerText = randomFortune;
+            confetti({
+                particleCount: 50,
+                spread: 50,
+                origin: { y: 0.8 }
+            });
+        });
+    }
+
+    // 9. Random Love Quote Generator Feature
+    const quotes = [
+        "“তোমার স্নিগ্ধ চাহনি আমার সমস্ত দিনকে সুন্দর করে তোলে।”",
+        "“কিছু মানুষ জীবনে আসে আলো হয়ে, তোমার বন্ধুত্ব তেমনই এক উপহার।”",
+        "“তোমার হাসির গহীনে লুকিয়ে আছে পৃথিবীর সবচেয়ে শান্তিভরা মায়া।”",
+        "“এই যান্ত্রিক ভিড়ে তোমার এক চিলতে হাসি আমার সবচেয়ে বড় প্রাপ্তি।”"
+    ];
+    const quoteBtn = document.getElementById('newQuoteBtn');
+    const quoteDisplay = document.getElementById('quoteDisplay');
+    if(quoteBtn) {
+        quoteBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteDisplay.innerText = quotes[randomIndex];
+            confetti({
+                particleCount: 40,
+                spread: 40,
+                origin: { y: 0.8 }
+            });
+        });
+    }
+
+    // 10. Secret Note Modal Logic
+    const modal = document.getElementById('secretModal');
+    const openBtn = document.getElementById('openSecretBtn');
+    const closeBtn = document.getElementById('closeModal');
+
+    if(openBtn) {
+        openBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+    }
+
+    if(closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    }
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    /* =========================================================
+       ULTRA-PREMIUM INTERACTION ENGINE
+       ========================================================= */
+    const premiumState = {
+        motion: localStorage.getItem('premiumMotion') !== 'false',
+        autosave: localStorage.getItem('premiumAutosave') !== 'false'
+    };
+
+    const premiumSettings = document.getElementById('premiumSettings');
+    const settingsToggle = document.getElementById('settingsToggle');
+    const closeSettings = document.getElementById('closeSettings');
+    const motionSwitch = document.getElementById('motionSwitch');
+    const musicSwitch = document.getElementById('musicSwitch');
+    const volumeRange = document.getElementById('volumeRange');
+    const autosaveSwitch = document.getElementById('autosaveSwitch');
+    const clearWishesBtn = document.getElementById('clearWishesBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const topBtn = document.getElementById('topBtn');
+    const progressOrb = document.getElementById('progressOrb');
+    const toastStack = document.getElementById('toastStack');
+
+    function showToast(message) {
+        if(!toastStack) return;
+        const toast = document.createElement('div');
+        toast.className = 'premium-toast';
+        toast.textContent = message;
+        toastStack.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(20px)';
+            setTimeout(() => toast.remove(), 250);
+        }, 2600);
+    }
+
+    function syncMotion() {
+        document.body.setAttribute('data-reduced-motion', premiumState.motion ? 'false' : 'true');
+        if(motionSwitch) motionSwitch.checked = premiumState.motion;
+    }
+
+    function syncMusicUI() {
+        if(!musicSwitch) return;
+        musicSwitch.checked = !bgAudio.paused;
+    }
+
+    function openSettingsPanel() {
+        premiumSettings.classList.add('open');
+        settingsToggle.setAttribute('aria-expanded','true');
+    }
+
+    function closeSettingsPanel() {
+        premiumSettings.classList.remove('open');
+        settingsToggle.setAttribute('aria-expanded','false');
+    }
+
+    settingsToggle?.addEventListener('click', () => {
+        premiumSettings.classList.toggle('open');
+        settingsToggle.setAttribute('aria-expanded', premiumSettings.classList.contains('open') ? 'true' : 'false');
+    });
+    closeSettings?.addEventListener('click', closeSettingsPanel);
+
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') {
+            closeSettingsPanel();
+            if(typeof modal !== 'undefined' && modal) modal.style.display = 'none';
+        }
+        if(e.key.toLowerCase() === 'm' && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) {
+            musicToggleBtn.click();
+        }
+    });
+
+    motionSwitch?.addEventListener('change', (e) => {
+        premiumState.motion = e.target.checked;
+        localStorage.setItem('premiumMotion', String(premiumState.motion));
+        syncMotion();
+        showToast(premiumState.motion ? 'অ্যানিমেশন চালু হয়েছে।' : 'অ্যানিমেশন কমিয়ে দেওয়া হয়েছে।');
+    });
+
+    autosaveSwitch?.addEventListener('change', (e) => {
+        premiumState.autosave = e.target.checked;
+        localStorage.setItem('premiumAutosave', String(premiumState.autosave));
+        showToast(premiumState.autosave ? 'উইশ অটো-সেভ চালু হয়েছে।' : 'উইশ অটো-সেভ বন্ধ হয়েছে।');
+    });
+
+    volumeRange?.addEventListener('input', (e) => {
+        bgAudio.volume = Number(e.target.value);
+        localStorage.setItem('premiumVolume', e.target.value);
+    });
+
+    musicSwitch?.addEventListener('change', (e) => {
+        if(e.target.checked) {
+            bgAudio.play().then(() => {
+                isPlaying = true;
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                eqBars.style.display = 'flex';
+                showToast('ব্যাকগ্রাউন্ড মিউজিক চালু হয়েছে। 🎵');
+            }).catch(() => {
+                e.target.checked = false;
+                showToast('ব্রাউজার অডিও অনুমতি দেয়নি। মিউজিক বাটনে আবার চাপুন।');
+            });
+        } else {
+            bgAudio.pause();
+            isPlaying = false;
+            musicToggleBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+            eqBars.style.display = 'none';
+            showToast('ব্যাকগ্রাউন্ড মিউজিক বন্ধ হয়েছে।');
+        }
+    });
+
+    bgAudio.addEventListener('play', syncMusicUI);
+    bgAudio.addEventListener('pause', syncMusicUI);
+    bgAudio.addEventListener('error', () => showToast('অডিও সোর্সটি এই মুহূর্তে পাওয়া যাচ্ছে না।'));
+
+    clearWishesBtn?.addEventListener('click', () => {
+        const wishes = JSON.parse(localStorage.getItem('mySavedLoveWishes')) || [];
+        if(!wishes.length) {
+            showToast('মুছে ফেলার মতো কোনো উইশ নেই।');
+            return;
+        }
+        if(confirm('সব সংরক্ষিত উইশ মুছে ফেলতে চান?')) {
+            localStorage.removeItem('mySavedLoveWishes');
+            loadSavedWishes();
+            showToast('সব সংরক্ষিত উইশ মুছে ফেলা হয়েছে।');
+        }
+    });
+
+    fullscreenBtn?.addEventListener('click', async () => {
+        try{
+            if(!document.fullscreenElement){
+                await document.documentElement.requestFullscreen();
+                fullscreenBtn.innerHTML = '<i class="fa-solid fa-compress"></i> ফুলস্ক্রিন বন্ধ';
+            }else{
+                await document.exitFullscreen();
+                fullscreenBtn.innerHTML = '<i class="fa-solid fa-expand"></i> ফুলস্ক্রিন';
+            }
+        }catch{
+            showToast('এই ব্রাউজারে ফুলস্ক্রিন মোড ব্যবহার করা যাচ্ছে না।');
+        }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+        if(!fullscreenBtn) return;
+        fullscreenBtn.innerHTML = document.fullscreenElement
+            ? '<i class="fa-solid fa-compress"></i> ফুলস্ক্রিন বন্ধ'
+            : '<i class="fa-solid fa-expand"></i> ফুলস্ক্রিন';
+    });
+
+    shareBtn?.addEventListener('click', async () => {
+        const shareData = {
+            title: document.title,
+            text: document.querySelector('h1')?.innerText || document.title,
+            url: location.href
+        };
+        try{
+            if(navigator.share){
+                await navigator.share(shareData);
+                showToast('শেয়ার উইন্ডো খোলা হয়েছে।');
+            }else if(navigator.clipboard){
+                await navigator.clipboard.writeText(location.href);
+                showToast('পেজের লিংক কপি করা হয়েছে।');
+            }else{
+                showToast('এই ব্রাউজারে শেয়ার সুবিধা পাওয়া যাচ্ছে না।');
+            }
+        }catch(e){
+            if(e?.name !== 'AbortError') showToast('শেয়ার করা সম্ভব হয়নি।');
+        }
+    });
+
+    topBtn?.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    progressOrb?.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    function updateScrollProgress(){
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        document.documentElement.style.setProperty('--scroll-progress', pct + '%');
+    }
+    window.addEventListener('scroll', updateScrollProgress, {passive:true});
+    updateScrollProgress();
+
+    resetSettingsBtn?.addEventListener('click', () => {
+        if(!confirm('প্রিমিয়াম সেটিংস ডিফল্ট অবস্থায় রিসেট করতে চান?')) return;
+        localStorage.removeItem('premiumMotion');
+        localStorage.removeItem('premiumAutosave');
+        localStorage.removeItem('premiumVolume');
+        premiumState.motion = true;
+        premiumState.autosave = true;
+        motionSwitch.checked = true;
+        autosaveSwitch.checked = true;
+        volumeRange.value = '.5';
+        bgAudio.volume = .5;
+        syncMotion();
+        showToast('সেটিংস ডিফল্ট অবস্থায় ফিরে গেছে।');
+    });
+
+    // Restore persisted premium preferences.
+    const savedVolume = localStorage.getItem('premiumVolume');
+    if(savedVolume !== null){
+        const v = Math.min(1, Math.max(0, Number(savedVolume)));
+        bgAudio.volume = Number.isFinite(v) ? v : .5;
+        volumeRange.value = String(bgAudio.volume);
+    }else{
+        bgAudio.volume = .5;
+    }
+    motionSwitch.checked = premiumState.motion;
+    autosaveSwitch.checked = premiumState.autosave;
+    syncMotion();
+
+    // Keep the music state UI synchronized with the original music button.
+    musicToggleBtn.addEventListener('click', () => setTimeout(syncMusicUI, 50));
+
+    // Improve modal accessibility without changing its original visible text.
+    if(openBtn && modal && closeBtn){
+        openBtn.setAttribute('aria-haspopup','dialog');
+        closeBtn.setAttribute('aria-label','বন্ধ করুন');
+        modal.setAttribute('role','dialog');
+        modal.setAttribute('aria-modal','true');
+    }
+
+    // Avoid duplicate random results when possible.
+    let lastQuote = '';
+    let lastFortune = '';
+    if(quoteBtn){
+        quoteBtn.addEventListener('click', () => {
+            if(quotes.length < 2) return;
+            let next;
+            do { next = quotes[Math.floor(Math.random() * quotes.length)]; }
+            while(next === lastQuote);
+            lastQuote = next;
+        });
+    }
+    if(fortuneBtn){
+        fortuneBtn.addEventListener('click', () => {
+            if(fortunes.length < 2) return;
+            let next;
+            do { next = fortunes[Math.floor(Math.random() * fortunes.length)]; }
+            while(next === lastFortune);
+            lastFortune = next;
+        });
+    }
+
+    // Prevent accidental form-like reloads if the Enter key is pressed in text fields.
+    document.querySelectorAll('input, textarea').forEach(field => {
+        field.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' && field.tagName === 'INPUT' && field.id === 'nameInput'){
+                e.preventDefault();
+                checkBtn?.click();
+            }
+        });
+    });
+
+</script>
+
+</body>
+</html>
